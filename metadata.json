@@ -1,0 +1,6 @@
+{
+  "name": "Drone Fly BD",
+  "description": "Official Android shopping experience for Drone Fly BD — authorized DJI drones, accessories, enterprise solutions, and up to 36-month EMI in Bangladesh.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
