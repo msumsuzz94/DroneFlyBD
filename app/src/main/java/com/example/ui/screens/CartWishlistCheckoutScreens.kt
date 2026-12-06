@@ -409,8 +409,8 @@ fun CartScreen(
                                 )
                             }
                             SummaryLine(
-                                label = if (lang == AppLanguage.BN) "ডেলিভারি চার্জ" else "Shipping",
-                                value = if (lang == AppLanguage.BN) "চেকআউটে নির্ধারিত" else "Calculated at checkout"
+                                label = if (lang == AppLanguage.BN) "ডেলিভারি (১–২ দিন)" else "Delivery (1–2 Days)",
+                                value = if (lang == AppLanguage.BN) "ঢাকা ৳১০০ • বাইরে ৳২০০" else "৳100 Dhaka • ৳200 BD"
                             )
                         }
                     }
@@ -452,16 +452,23 @@ fun CheckoutPreviewScreen(
     var districtExpanded by remember { mutableStateOf(false) }
     var address by remember { mutableStateOf("") }
     var orderNotes by remember { mutableStateOf("") }
-    var selectedShipping by remember { mutableStateOf("Dhaka Express Courier") }
+    var selectedShipping by remember { mutableStateOf("Inside Dhaka (1–2 Days) — ৳100") }
     var selectedPayment by remember { mutableStateOf("SSLCommerz (Cards / MFS / EMI)") }
     var validationError by remember { mutableStateOf<String?>(null) }
     var showBackendNoticeDialog by remember { mutableStateOf(false) }
 
+    val support = PreviewCatalogRepository.supportInfo
     val shippingOptions = listOf(
-        "Dhaka Express Courier",
-        "Nationwide Insured Courier",
+        "Inside Dhaka (1–2 Days) — ৳100",
+        "Outside Dhaka (1–2 Days) — ৳200",
         "Kuril Showroom Pickup (Free)"
     )
+    val shippingFeeBdt = when {
+        selectedShipping.contains("Free") -> 0
+        selectedShipping.contains("Outside") -> support.outsideDhakaShippingBdt
+        else -> support.insideDhakaShippingBdt
+    }
+    val estimatedTotalBdt = uiState.cartSubtotalBdt + shippingFeeBdt
     val paymentOptions = listOf(
         "SSLCommerz (Cards / MFS / EMI)",
         "bKash Tokenized Checkout",
@@ -486,6 +493,11 @@ fun CheckoutPreviewScreen(
                         .padding(horizontal = 16.dp, vertical = 12.dp),
                     verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
+                    SummaryLine(
+                        label = if (lang == AppLanguage.BN) "ডেলিভারি চার্জ" else "Delivery Fee",
+                        value = if (shippingFeeBdt == 0) (if (lang == AppLanguage.BN) "ফ্রি" else "Free") else formatBdt(shippingFeeBdt),
+                        highlight = shippingFeeBdt == 0
+                    )
                     if (validationError != null) {
                         Text(
                             text = validationError!!,
@@ -520,8 +532,8 @@ fun CheckoutPreviewScreen(
                         Icon(Icons.Rounded.Lock, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            if (lang == AppLanguage.BN) "অর্ডার যাচাই করুন (${formatBdt(uiState.cartSubtotalBdt)})"
-                            else "Verify & Submit (${formatBdt(uiState.cartSubtotalBdt)})"
+                            if (lang == AppLanguage.BN) "অর্ডার যাচাই করুন (${formatBdt(estimatedTotalBdt)})"
+                            else "Verify & Submit (${formatBdt(estimatedTotalBdt)})"
                         )
                     }
                 }

@@ -44,7 +44,7 @@ data class DroneFlyUiState(
     val wishlistIds: Set<String> = setOf("df-mini4pro", "df-osmo-mic-kit"),
     val compareIds: List<String> = listOf("df-mini4pro", "df-air3s"),
     val searchQuery: String = "",
-    val searchHistory: List<String> = listOf("DJI Mini 4 Pro", "Air 3S", "Osmo Mobile", "Matrice 350"),
+    val searchHistory: List<String> = listOf("DJI Mini 5 Pro", "Mavic 4 Pro", "Osmo Action 6", "Lito X1", "Osmo Mobile 8P"),
     val filterState: CatalogFilterState = CatalogFilterState(),
     val quickViewProduct: Product? = null,
     val selectedNewsArticle: NewsArticle? = null,

@@ -314,7 +314,7 @@ fun HomeScreen(
         item {
             ProductRailSection(
                 title = if (lang == AppLanguage.BN) "ডিজেআই ড্রোন সিরিজ" else "DJI Drone Series",
-                subtitle = if (lang == AppLanguage.BN) "মিনি, এয়ার, ম্যাভিক ও এফপিভি" else "Mini, Air, Mavic & Avata lineup",
+                subtitle = if (lang == AppLanguage.BN) "মিনি ৫ প্রো, ম্যাভিক ৪, এয়ার, লিটো ও এফপিভি" else "Mini 5 Pro, Mavic 4, Air 3S, Lito & Avata",
                 products = uiState.allProducts.filter { HomeSectionType.DJI_DRONE_SERIES in it.sections },
                 wishlistIds = uiState.wishlistIds,
                 language = lang,
@@ -326,17 +326,49 @@ fun HomeScreen(
             )
         }
 
+        // Pocket & Action Cameras (Updated website category)
+        item {
+            ProductRailSection(
+                title = if (lang == AppLanguage.BN) "পকেট ও অ্যাকশন ক্যামেরা" else "Pocket & Action Cameras",
+                subtitle = if (lang == AppLanguage.BN) "ওসমো অ্যাকশন ৬ ও ওসমো পকেট ৩ সিরিজ" else "DJI Osmo Action 6 & Pocket 3 lineup",
+                products = uiState.allProducts.filter { HomeSectionType.POCKET_ACTION_CAMERAS in it.sections },
+                wishlistIds = uiState.wishlistIds,
+                language = lang,
+                onSeeAll = { onCategoryClick("cat_cameras") },
+                onProductClick = onProductClick,
+                onQuickView = onQuickView,
+                onToggleWishlist = onToggleWishlist,
+                onAddToCart = onAddToCart
+            )
+        }
+
         // DJI Accessories & Creator Choice
         item {
             ProductRailSection(
-                title = if (lang == AppLanguage.BN) "ক্রিয়েটরস চয়েস ও অ্যাক্সেসরিজ" else "Content Creator's Choice & Accessories",
-                subtitle = if (lang == AppLanguage.BN) "গিম্বল, মাইক্রোফোন ও কমপ্যাক্ট ড্রোন" else "Osmo Mobile, DJI Mic 2, RS 4 & Creator Drones",
+                title = if (lang == AppLanguage.BN) "গিম্বল, মাইক ও ক্রিয়েটর গিয়ার" else "Gimbals, Mic & Creator Gear",
+                subtitle = if (lang == AppLanguage.BN) "ওসমো মোবাইল ৮পি, ডিজেআই মাইক ও আরএস ৪" else "Osmo Mobile 8P, DJI Mic, RS 4 & Creator Drones",
                 products = uiState.allProducts.filter {
-                    HomeSectionType.CREATOR_CHOICE in it.sections || HomeSectionType.DJI_ACCESSORIES in it.sections
+                    HomeSectionType.DJI_ACCESSORIES in it.sections || HomeSectionType.CREATOR_CHOICE in it.sections
                 }.distinctBy { it.id },
                 wishlistIds = uiState.wishlistIds,
                 language = lang,
                 onSeeAll = { onCategoryClick("cat_accessories") },
+                onProductClick = onProductClick,
+                onQuickView = onQuickView,
+                onToggleWishlist = onToggleWishlist,
+                onAddToCart = onAddToCart
+            )
+        }
+
+        // Beginner & Budget GPS Drones (Updated website category)
+        item {
+            ProductRailSection(
+                title = if (lang == AppLanguage.BN) "বিগিনার ও বাজেট জিপিএস ড্রোন" else "Beginner & Budget GPS Drones",
+                subtitle = if (lang == AppLanguage.BN) "কে৩ ম্যাক্স, এজিএল এক্স৩ আল্ট্রা ও স্টার্টার মডেল" else "Entry-level 4K folding GPS drones with store service",
+                products = uiState.allProducts.filter { HomeSectionType.BUDGET_GPS_DRONES in it.sections },
+                wishlistIds = uiState.wishlistIds,
+                language = lang,
+                onSeeAll = { onCategoryClick("cat_budget_gps") },
                 onProductClick = onProductClick,
                 onQuickView = onQuickView,
                 onToggleWishlist = onToggleWishlist,
@@ -492,41 +524,67 @@ fun HomeScreen(
             }
         }
 
-        // Verified Customer Support Card
+        // Verified Trust, Delivery & Customer Support Card
         item {
             val support = PreviewCatalogRepository.supportInfo
-            Surface(
+            Column(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp),
-                shape = RoundedCornerShape(20.dp),
-                color = MaterialTheme.colorScheme.surface,
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+                verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                Column(
-                    modifier = Modifier.padding(18.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                // Trust & Delivery SLA Strip (from droneflybd.com)
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    Text(
-                        text = if (lang == AppLanguage.BN) "ড্রোন ফ্লাই বিডি কাস্টমার সাপোর্ট" else "Drone Fly BD Customer Support",
-                        style = MaterialTheme.typography.titleLarge
+                    TrustMetricTile(
+                        title = if (lang == AppLanguage.BN) "২০২০ থেকে" else "Est. 2020",
+                        subtitle = if (lang == AppLanguage.BN) "বিশ্বস্ত শপ" else "Trusted Store",
+                        modifier = Modifier.weight(1f)
                     )
-                    Row(
-                        verticalAlignment = Alignment.Top,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    TrustMetricTile(
+                        title = if (lang == AppLanguage.BN) "১–২ দিন" else "1–2 Days",
+                        subtitle = if (lang == AppLanguage.BN) "৳১০০ / ৳২০০" else "৳100 / ৳200",
+                        modifier = Modifier.weight(1f)
+                    )
+                    TrustMetricTile(
+                        title = if (lang == AppLanguage.BN) "১ বছর" else "1-Yr DJI",
+                        subtitle = if (lang == AppLanguage.BN) "ওয়ারেন্টি" else "Int'l Warranty",
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+
+                Surface(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(20.dp),
+                    color = MaterialTheme.colorScheme.surface,
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+                ) {
+                    Column(
+                        modifier = Modifier.padding(18.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
-                        Icon(
-                            imageVector = Icons.Rounded.LocationOn,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.secondary,
-                            modifier = Modifier.size(18.dp)
-                        )
                         Text(
-                            text = if (lang == AppLanguage.BN) support.showroomAddressBn else support.showroomAddressEn,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                            text = if (lang == AppLanguage.BN) "ড্রোন ফ্লাই বিডি কাস্টমার সাপোর্ট" else "Drone Fly BD Customer Support",
+                            style = MaterialTheme.typography.titleLarge
                         )
-                    }
+                        Row(
+                            verticalAlignment = Alignment.Top,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.LocationOn,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.secondary,
+                                modifier = Modifier.size(18.dp)
+                            )
+                            Text(
+                                text = if (lang == AppLanguage.BN) support.showroomAddressBn else support.showroomAddressEn,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(10.dp)
@@ -558,15 +616,53 @@ fun HomeScreen(
                             Text("WhatsApp")
                         }
                     }
-                    OutlinedButton(
-                        onClick = onOpenSupport,
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(12.dp)
-                    ) {
-                        Text(if (lang == AppLanguage.BN) "সাপোর্ট, ওয়ারেন্টি ও এফএকিউ দেখুন" else "All Support Channels, Warranty & FAQ")
+                        OutlinedButton(
+                            onClick = onOpenSupport,
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(12.dp)
+                        ) {
+                            Text(if (lang == AppLanguage.BN) "সাপোর্ট, ওয়ারেন্টি ও এফএকিউ দেখুন" else "All Support Channels, Warranty & FAQ")
+                        }
                     }
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun TrustMetricTile(
+    title: String,
+    subtitle: String,
+    modifier: Modifier = Modifier
+) {
+    Surface(
+        modifier = modifier,
+        shape = RoundedCornerShape(14.dp),
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 10.dp, vertical = 12.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(2.dp)
+        ) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                color = MaterialTheme.colorScheme.secondary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+            Text(
+                text = subtitle,
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
         }
     }
 }

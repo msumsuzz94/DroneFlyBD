@@ -42,3 +42,17 @@ fun Context.safeShareText(subject: String, body: String) {
         Toast.makeText(this, "No sharing app available", Toast.LENGTH_SHORT).show()
     }
 }
+
+fun Context.safeSendEmail(emailAddress: String, subject: String = "Drone Fly BD Inquiry") {
+    val cleanEmail = InputValidators.sanitizeSingleLine(emailAddress, 100)
+    if (!InputValidators.isValidEmail(cleanEmail)) return
+    val intent = Intent(Intent.ACTION_SENDTO).apply {
+        data = Uri.parse("mailto:$cleanEmail")
+        putExtra(Intent.EXTRA_SUBJECT, InputValidators.sanitizeSingleLine(subject, 120))
+    }
+    try {
+        startActivity(intent)
+    } catch (_: ActivityNotFoundException) {
+        Toast.makeText(this, "No email app found. Email $cleanEmail", Toast.LENGTH_SHORT).show()
+    }
+}

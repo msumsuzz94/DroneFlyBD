@@ -95,9 +95,20 @@ class DroneFlyUnitTest {
     fun `verified support contact info matches Drone Fly BD hotline and address`() {
         val support = PreviewCatalogRepository.supportInfo
         assertEquals("09617356923", support.hotline)
+        assertEquals("admin@droneflybd.com", support.email)
         assertEquals("+8801846744938", support.whatsappPrimary)
+        assertEquals(100, support.insideDhakaShippingBdt)
+        assertEquals(200, support.outsideDhakaShippingBdt)
+        assertEquals(2020, support.foundedYear)
         assertTrue(support.showroomAddressEn.contains("Kuril Chowrasta"))
         assertNotNull(PreviewCatalogRepository.products.find { it.id == "df-mini4pro" })
+        assertNotNull(PreviewCatalogRepository.products.find { it.id == "df-mini5pro" })
+        assertNotNull(PreviewCatalogRepository.products.find { it.id == "df-mavic4pro" })
+        assertNotNull(PreviewCatalogRepository.products.find { it.id == "df-lito-x1" })
+        assertNotNull(PreviewCatalogRepository.products.find { it.id == "df-action6" })
+        assertNotNull(PreviewCatalogRepository.products.find { it.id == "df-pocket3" })
+        assertNotNull(PreviewCatalogRepository.products.find { it.id == "df-om8p" })
+        assertNotNull(PreviewCatalogRepository.products.find { it.id == "df-k3max" })
     }
 
     @Test
@@ -111,6 +122,7 @@ class DroneFlyUnitTest {
         assertTrue(InputValidators.isAllowedExternalHttpsUrl("https://www.droneflybd.com/"))
         assertTrue(InputValidators.isAllowedExternalHttpsUrl("https://wa.me/8801846744938"))
         assertTrue(InputValidators.isAllowedExternalHttpsUrl("https://www.facebook.com/droneflybdofficial"))
+        assertTrue(InputValidators.isAllowedExternalHttpsUrl("https://www.youtube.com/@droneflybdofficial"))
         assertFalse(InputValidators.isAllowedExternalHttpsUrl("http://www.droneflybd.com/"))
         assertFalse(InputValidators.isAllowedExternalHttpsUrl("javascript:alert(1)"))
         assertFalse(InputValidators.isAllowedExternalHttpsUrl("https://evil.example/phish"))

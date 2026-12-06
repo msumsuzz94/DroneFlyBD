@@ -26,7 +26,9 @@ enum class HomeSectionType {
     NEW_ARRIVALS,
     BEST_SELLING,
     DJI_DRONE_SERIES,
+    POCKET_ACTION_CAMERAS,
     DJI_ACCESSORIES,
+    BUDGET_GPS_DRONES,
     AGRICULTURE_INDUSTRIAL,
     CREATOR_CHOICE,
     PRE_ORDER_ZONE
@@ -65,8 +67,8 @@ data class Product(
     val specs: ProductSpecs,
     val emiEligible: Boolean = true,
     val maxEmiMonths: Int = 36,
-    val deliveryNoteEn: String = "Dhaka Express (Same/Next Day) • Nationwide Courier",
-    val deliveryNoteBn: String = "ঢাকা এক্সপ্রেস ডেলিভারি • সারা দেশে কুরিয়ার",
+    val deliveryNoteEn: String = "1–2 Days Inside Dhaka (৳100) • Nationwide (৳200)",
+    val deliveryNoteBn: String = "ঢাকায় ১–২ দিন (৳১০০) • সারা দেশে ১–২ দিন (৳২০০)",
     val sections: Set<HomeSectionType> = emptySet(),
     val variants: List<String> = listOf("Standard Combo", "Fly More Combo")
 ) {
@@ -124,11 +126,18 @@ data class NewsArticle(
 
 data class SupportContactInfo(
     val hotline: String = "09617356923",
+    val email: String = "admin@droneflybd.com",
     val whatsappPrimary: String = "+8801846744938",
     val whatsappSecondary: String = "+8801302826329",
     val facebookPageUrl: String = "https://www.facebook.com/droneflybdofficial",
+    val youtubeChannelUrl: String = "https://www.youtube.com/@droneflybdofficial",
     val websiteUrl: String = "https://www.droneflybd.com/",
-    val showroomAddressEn: String = "Flat No. K-53, 2nd Floor (Opposite Jamuna Future Park), Kuril Chowrasta, Dhaka",
-    val showroomAddressBn: String = "ফ্ল্যাট নং কে-৫৩, ২য় তলা (যমুনা ফিউচার পার্কের বিপরীতে), কুড়িল চৌরাস্তা, ঢাকা",
-    val hoursLabel: String = "Sat – Thu: 10:30 AM – 8:30 PM (Verify live hours)"
+    val showroomAddressEn: String = "K-53, Kuril Chowrasta (Beside Sahara Kuril Central Masjid / Opposite Jamuna Future Park), Dhaka-1229",
+    val showroomAddressBn: String = "কে-৫৩, কুড়িল চৌরাস্তা (সাহারা কুড়িল সেন্ট্রাল মসজিদের পাশে / যমুনা ফিউচার পার্কের বিপরীতে), ঢাকা-১২২৯",
+    val hoursLabel: String = "Sat – Thu: 10:30 AM – 8:30 PM (Verify live hours)",
+    val foundedYear: Int = 2020,
+    val enterpriseExpansionYear: Int = 2025,
+    val founderName: String = "Md. Tonmoy Khan",
+    val insideDhakaShippingBdt: Int = 100,
+    val outsideDhakaShippingBdt: Int = 200
 )

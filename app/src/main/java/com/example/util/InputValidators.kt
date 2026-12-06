@@ -21,7 +21,9 @@ object InputValidators {
             "droneflybd.com",
             "wa.me",
             "www.facebook.com",
-            "facebook.com"
+            "facebook.com",
+            "www.youtube.com",
+            "youtube.com"
         )
         val trimmed = url.trim()
         if (!trimmed.startsWith("https://", ignoreCase = true)) return false

@@ -37,7 +37,9 @@ import androidx.compose.material.icons.outlined.VerifiedUser
 import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material.icons.rounded.Call
+import androidx.compose.material.icons.rounded.Email
 import androidx.compose.material.icons.rounded.LocationOn
+import androidx.compose.material.icons.rounded.PlayCircle
 import androidx.compose.material.icons.rounded.Public
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -83,6 +85,7 @@ import com.example.util.InputValidators
 import com.example.util.formatBdt
 import com.example.util.safeDialPhone
 import com.example.util.safeOpenUrl
+import com.example.util.safeSendEmail
 import com.example.viewmodel.DroneFlyUiState
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -781,6 +784,26 @@ fun SupportScreen(
                         }
                         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                             OutlinedButton(
+                                onClick = { context.safeSendEmail(support.email) },
+                                modifier = Modifier.weight(1f),
+                                shape = RoundedCornerShape(12.dp)
+                            ) {
+                                Icon(Icons.Rounded.Email, contentDescription = null, modifier = Modifier.size(16.dp))
+                                Spacer(modifier = Modifier.width(6.dp))
+                                Text("Email")
+                            }
+                            OutlinedButton(
+                                onClick = { context.safeOpenUrl(support.youtubeChannelUrl) },
+                                modifier = Modifier.weight(1f),
+                                shape = RoundedCornerShape(12.dp)
+                            ) {
+                                Icon(Icons.Rounded.PlayCircle, contentDescription = null, modifier = Modifier.size(16.dp))
+                                Spacer(modifier = Modifier.width(6.dp))
+                                Text("YouTube")
+                            }
+                        }
+                        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                            OutlinedButton(
                                 onClick = { context.safeOpenUrl(support.facebookPageUrl) },
                                 modifier = Modifier.weight(1f),
                                 shape = RoundedCornerShape(12.dp)
@@ -797,6 +820,34 @@ fun SupportScreen(
                                 Text("Website")
                             }
                         }
+                        Text(
+                            text = "Email: ${support.email} • WhatsApp 2: ${support.whatsappSecondary}",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+            }
+
+            item {
+                Surface(
+                    shape = RoundedCornerShape(18.dp),
+                    color = MaterialTheme.colorScheme.surface,
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+                ) {
+                    Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(
+                            text = if (lang == AppLanguage.BN) "ড্রোন ফ্লাই বিডি সম্পর্কে" else "About Drone Fly BD",
+                            style = MaterialTheme.typography.titleMedium
+                        )
+                        Text(
+                            text = if (lang == AppLanguage.BN)
+                                "${support.foundedYear} সালে প্রতিষ্ঠিত (প্রতিষ্ঠাতা: ${support.founderName})—ড্রোন ফ্লাই বিডি বাংলাদেশের অন্যতম বিশ্বস্ত অথরাইজড ডিজেআই ড্রোন ও ক্যামেরা শপ। ${support.enterpriseExpansionYear} সাল থেকে কর্পোরেট, কৃষি ও সরকারি প্রতিষ্ঠানের জন্য ডিজেআই এন্টারপ্রাইজ সলিউশন যুক্ত করা হয়েছে।"
+                            else
+                                "Founded in ${support.foundedYear} by ${support.founderName}, Drone Fly BD is a specialized authorized DJI dealer in Bangladesh. Expanded in ${support.enterpriseExpansionYear} into DJI Enterprise, agricultural spraying, mapping payloads, and institutional/government drone solutions.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
                     }
                 }
             }
@@ -809,18 +860,43 @@ fun SupportScreen(
                 ) {
                     Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Icon(Icons.Outlined.VerifiedUser, contentDescription = null, tint = MaterialTheme.colorScheme.secondary)
-                            Text("Official Warranty & After-Sales", style = MaterialTheme.typography.titleMedium)
+                            Icon(Icons.Outlined.LocalShipping, contentDescription = null, tint = MaterialTheme.colorScheme.secondary)
+                            Text(
+                                text = if (lang == AppLanguage.BN) "ডেলিভারি সময় ও চার্জ" else "Delivery Timeline & Rates",
+                                style = MaterialTheme.typography.titleMedium
+                            )
                         }
                         Text(
-                            text = "Authorized DJI products include 1-year official manufacturer warranty & service coordination (firmware updates, calibration, controller pairing, and warranty claim guidance). Contact hotline before shipping any unit for RMA.",
+                            text = if (lang == AppLanguage.BN)
+                                "ঢাকার ভেতরে: ১–২ দিন (স্টক সাপেক্ষে সেম-ডে অপশন) — ৳${support.insideDhakaShippingBdt}।\nঢাকার বাইরে (সারা বাংলাদেশ): ১–২ দিনে কুরিয়ার — ৳${support.outsideDhakaShippingBdt}। কুড়িল শোরুম পিকআপ সম্পূর্ণ ফ্রি।"
+                            else
+                                "Inside Dhaka: 1–2 days (same-day option subject to stock) — ৳${support.insideDhakaShippingBdt}. Outside Dhaka (nationwide courier): 1–2 days — ৳${support.outsideDhakaShippingBdt}. Kuril Chowrasta showroom pickup is free.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        HorizontalDivider()
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Icon(Icons.Outlined.VerifiedUser, contentDescription = null, tint = MaterialTheme.colorScheme.secondary)
+                            Text(
+                                text = if (lang == AppLanguage.BN) "অফিসিয়াল ওয়ারেন্টি ও সার্ভিসিং" else "Official Warranty & After-Sales",
+                                style = MaterialTheme.typography.titleMedium
+                            )
+                        }
+                        Text(
+                            text = if (lang == AppLanguage.BN)
+                                "অথরাইজড ডিজেআই পণ্যে ১ বছরের অফিসিয়াল ইন্টারন্যাশনাল ওয়ারেন্টি ও স্টোর সার্ভিসিং সাপোর্ট রয়েছে। এটি ম্যানুফ্যাকচারিং ত্রুটি কভার করে; তবে ক্র্যাশ, আঘাত, পানির ক্ষতি বা প্রপেলারের মতো কনজিউমেবল যন্ত্রাংশ ওয়ারেন্টির বাইরে।"
+                            else
+                                "Authorized DJI products include a 1-Year Official DJI International Warranty plus store servicing support (firmware updates, setup orientation, and RMA guidance). Covers manufacturing defects; excludes crashes, collisions, water damage, and consumables such as propellers.",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                         HorizontalDivider()
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             Icon(Icons.Outlined.Notifications, contentDescription = null, tint = MaterialTheme.colorScheme.secondary)
-                            Text("Return & Refund Policy", style = MaterialTheme.typography.titleMedium)
+                            Text(
+                                text = if (lang == AppLanguage.BN) "রিটার্ন ও রিফান্ড নীতিমালা" else "Return & Refund Policy",
+                                style = MaterialTheme.typography.titleMedium
+                            )
                         }
                         Text(
                             text = "Exact return eligibility windows and sealed-box terms sync from DroneFlyBD.com policy pages. Please confirm unit inspection terms at showroom pickup or courier unboxing.",
@@ -831,9 +907,9 @@ fun SupportScreen(
                         Text("Privacy, Terms & Data Deletion", style = MaterialTheme.typography.titleMedium)
                         Text(
                             text = if (lang == AppLanguage.BN)
-                                "আপনার নাম, ফোন, ইমেইল ও ঠিকানা শুধুমাত্র অর্ডার ও ডেলিভারির কাজে HTTPS এনক্রিপশনের মাধ্যমে ব্যবহৃত হয়। অ্যাকাউন্ট বা ডেটা মুছে ফেলতে droneflybd.com অথবা হটলাইনে (09617356923) যোগাযোগ করুন।"
+                                "আপনার নাম, ফোন, ইমেইল ও ঠিকানা শুধুমাত্র অর্ডার ও ডেলিভারির কাজে HTTPS এনক্রিপশনের মাধ্যমে ব্যবহৃত হয়। অ্যাকাউন্ট বা ডেটা মুছে ফেলতে droneflybd.com, ${support.email} অথবা হটলাইনে (${support.hotline}) যোগাযোগ করুন।"
                             else
-                                "Customer account, contact, and delivery details are transmitted strictly over HTTPS for order fulfillment. Card/MFS credentials are handled only by licensed payment gateways. To request account or personal data deletion, visit droneflybd.com or contact hotline 09617356923.",
+                                "Customer account, contact, and delivery details are transmitted strictly over HTTPS for order fulfillment. Card/MFS credentials are handled only by licensed payment gateways. To request account or personal data deletion, visit droneflybd.com, email ${support.email}, or call hotline ${support.hotline}.",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )

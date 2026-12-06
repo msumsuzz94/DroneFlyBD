@@ -23,7 +23,7 @@
 
 * **Category:** Shopping
 * **Website:** `https://www.droneflybd.com/`
-* **Support Email:** *(Enter your official @droneflybd.com support email in Play Console)*
+* **Support Email:** `admin@droneflybd.com`
 
 ---
 
